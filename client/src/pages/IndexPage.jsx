@@ -1,49 +1,43 @@
-import { usePlaces } from '../../hooks';
-import Spinner from '@/components/ui/Spinner';
-import PlaceCard from '@/components/ui/PlaceCard';
+import Spinner from "@/components/ui/Spinner";
+import ListingsSlider from "@/components/ui/ListingsSlider";
+import DistrictSlider from "@/components/ui/DistrictSlider";
+import { usePlaces } from "../../hooks/usePlaces";
 
 const IndexPage = () => {
-  const allPlaces = usePlaces();
-  const { places, loading } = allPlaces;
+  const { places, loading } = usePlaces("/api/places/favourites");
 
-  if (loading) {
-    return <Spinner />;
-  }
+  if (loading) return <Spinner />;
 
   return (
-    <div className="grid grid-cols-1 justify-items-center py-32 px-4 md:grid-cols-2 md:gap-0 lg:grid-cols-3 lg:gap-2 xl:grid-cols-4 xl:gap-10">
+    <div className="max-w-screen-xl mx-auto px-4 pt-28">
+      <h2 className="mb-4 text-xl font-bold">Popular stays</h2>
       {places.length > 0 ? (
-        places.map((place) => <PlaceCard place={place} key={place._id} />)
+        <ListingsSlider places={places} />
       ) : (
-        <div className="absolute left-1/2 right-1/2 top-40 flex  w-full -translate-x-1/2 transform flex-col p-10  md:w-1/2">
+        <div className="mt-20 text-center">
           <h1 className="text-3xl font-semibold">Result not found!</h1>
           <p className="text-lg font-semibold">
-            Sorry, we couldn&#39;t find the place you&#39;re looking for.
+            Sorry, we couldn't find the place you're looking for.
           </p>
-          <button className="mt-4 w-32 rounded-full bg-primary p-2 text-white">
-            <a href="/" className="flex items-center justify-center gap-1">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                className="h-5 w-5"
-              >
-                <line x1="19" y1="12" x2="5" y2="12"></line>
-                <polyline points="12 19 5 12 12 5"></polyline>
-              </svg>
-              Go back
-            </a>
-          </button>
+          <a
+            href="/"
+            className="mt-4 inline-flex items-center gap-1 rounded-full bg-primary px-6 py-2 text-white"
+          >
+            ← Go back
+          </a>
         </div>
       )}
+
+      <DistrictSlider
+        district="Gautam Buddha Nagar"
+        limit={10}
+        title="Available in Gautam Buddha Nagar this weekend"
+      />
+      <DistrictSlider district="Dehradun" limit={10} title="Available in Dehradun this weekend" />
+      <DistrictSlider district="North Goa" limit={10} title="Available in North Goa this weekend" />
+      <DistrictSlider district="South Goa" limit={10} title="Available in South Goa this weekend" />
     </div>
   );
 };
 
-export default IndexPage;
+export default IndexPage;       

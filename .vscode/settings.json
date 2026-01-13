@@ -1,0 +1,13 @@
+{
+  "css.validate": false,
+  "tailwindCSS.experimental.configFile": "./tailwind.config.cjs",
+  "tailwindCSS.includeLanguages": {
+    "javascript": "javascript",
+    "javascriptreact": "javascript",
+    "typescript": "typescript",
+    "typescriptreact": "typescript"
+  },
+  "files.associations": {
+    "*.css": "postcss"
+  }
+}

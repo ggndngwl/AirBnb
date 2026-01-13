@@ -1,18 +1,7 @@
-import React from 'react';
-import { TailSpin } from 'react-loader-spinner';
-
-const Spinner = () => {
+export default function Spinner() {
   return (
-    <div className="absolute inset-1/2 flex flex-col items-center justify-center">
-      <TailSpin
-        height={100}
-        width={200}
-        color="#f5385d"
-        radius="1"
-        visible={true}
-      />
+    <div className="flex justify-center items-center py-20">
+      <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>
     </div>
   );
-};
-
-export default Spinner;
+}

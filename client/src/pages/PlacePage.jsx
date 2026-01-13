@@ -1,72 +1,91 @@
-import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import axios from "axios";
+import ListingImageCollage from "../components/ui/ListingImageCollage";
 
-import axiosInstance from '@/utils/axios';
-
-import Spinner from '@/components/ui/Spinner';
-import AddressLink from '@/components/ui/AddressLink';
-import BookingWidget from '@/components/ui/BookingWidget';
-import PlaceGallery from '@/components/ui/PlaceGallery';
-import PerksWidget from '@/components/ui/PerksWidget';
-
-const PlacePage = () => {
+export default function PlacePage() {
   const { id } = useParams();
   const [place, setPlace] = useState(null);
-  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (!id) {
-      return '';
-    }
-
-    setLoading(true);
-
-    const getPlace = async () => {
-      const { data } = await axiosInstance.get(`/places/${id}`);
-      setPlace(data.place);
-      setLoading(false);
-    };
-    getPlace();
+    axios.get(`/api/places/${id}`).then((res) => {
+      setPlace(res.data);
+    });
   }, [id]);
 
-  if (loading) {
-    return <Spinner />;
-  }
-
-  if (!place) {
-    return;
-  }
+  if (!place) return <div className="p-4">Loading...</div>;
 
   return (
-    <div className="mt-4 overflow-x-hidden px-8 pt-20 ">
-      <h1 className="text-3xl">{place.title}</h1>
+    <div className="max-w-screen-lg mx-auto px-4 py-6">
+      {/* Title + Location */}
+      <h1 className="text-2xl font-bold">{place.title}</h1>
+      <p className="text-sm text-gray-500">📍 {place.address}</p>
 
-      <AddressLink placeAddress={place.address} />
-      <PlaceGallery place={place} />
-
-      <div className="mt-8 mb-8 grid grid-cols-1 gap-8 md:grid-cols-[2fr_1fr]">
-        <div className="">
-          <div className="my-4 ">
-            <h2 className="text-2xl font-semibold">Description</h2>
-            {place.description}
-          </div>
-          Max number of guests: {place.maxGuests}
-          <PerksWidget perks={place?.perks} />
-        </div>
-        <div>
-          <BookingWidget place={place} />
-        </div>
+      {/* Guest favourite + rating */}
+      <div className="mt-2 flex items-center gap-2 text-sm text-gray-600">
+        {place.guestFavourite && (
+          <span className="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs">
+            🌟 Guest favourite
+          </span>
+        )}
+        <span>★ {place.rating} · {place.maxGuests} guests</span>
       </div>
-      <div className="-mx-8 border-t bg-white px-8 py-8">
-        <div>
-          <h2 className="mt-4 text-2xl font-semibold">Extra Info</h2>
+
+      {/* Image collage */}
+      <div className="mt-4">
+        <ListingImageCollage images={place.images} />
+      </div>
+
+      {/* Description */}
+      <div className="mt-6">
+        <h2 className="text-lg font-semibold">About this place</h2>
+        <p className="text-sm text-gray-700 mt-2">{place.description}</p>
+        <p className="text-sm text-gray-500 mt-1">{place.extraInfo}</p>
+      </div>
+
+      {/* Amenities */}
+      <div className="mt-6">
+        <h2 className="text-lg font-semibold">Amenities</h2>
+        <ul className="mt-2 grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm text-gray-600">
+          {place.perks?.map((perk, i) => (
+            <li key={i} className="flex items-center gap-2">✅ {perk}</li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Booking box */}
+      <div className="mt-8 border rounded-lg p-4 shadow-sm max-w-md">
+        <h3 className="text-xl font-semibold">₹{place.price} for 2 nights</h3>
+        <div className="mt-2 text-sm text-gray-500">Prices include all fees</div>
+
+        <div className="mt-4">
+          <label className="block text-sm font-medium">Check-in</label>
+          <input type="date" className="w-full border rounded px-2 py-1 mt-1" />
+
+          <label className="block text-sm font-medium mt-2">Check-out</label>
+          <input type="date" className="w-full border rounded px-2 py-1 mt-1" />
+
+          <label className="block text-sm font-medium mt-2">Guests</label>
+          <input
+            type="number"
+            min="1"
+            max={place.maxGuests}
+            defaultValue={1}
+            className="w-full border rounded px-2 py-1 mt-1"
+          />
         </div>
-        <div className="mb-4 mt-2 text-sm leading-5 text-gray-700">
-          {place.extraInfo}
-        </div>
+
+        <button className="mt-4 w-full bg-primary text-white py-2 rounded-lg font-semibold">
+          Reserve
+        </button>
+        <p className="text-xs text-gray-500 mt-1">You won't be charged yet</p>
+      </div>
+
+      {/* Reviews placeholder */}
+      <div className="mt-10">
+        <h2 className="text-lg font-semibold">Reviews</h2>
+        <p className="text-sm text-gray-600 mt-1">★ {place.rating} · 154 reviews</p>
       </div>
     </div>
   );
-};
-
-export default PlacePage;
+}

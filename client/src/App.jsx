@@ -3,6 +3,9 @@ import { Routes, Route } from 'react-router-dom';
 import { Slide, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
+import './styles/index.css';
+
+import PriceInfoPopup from './components/ui/PriceInfoPopup';
 import Layout from './components/ui/Layout';
 import IndexPage from './pages/IndexPage';
 import RegisterPage from './pages/RegisterPage';
@@ -20,18 +23,21 @@ import { GoogleOAuthProvider } from '@react-oauth/google';
 import { getItemFromLocalStorage } from './utils';
 import NotFoundPage from './pages/NotFoundPage';
 
+// ✅ new import for city listings page
+import CityPlacesPage from './pages/CityPlacesPage';
+
 function App() {
   useEffect(() => {
-    // set the token on refreshing the website
-    axiosInstance.defaults.headers.common[
-      'Authorization'
-    ] = `Bearer ${getItemFromLocalStorage('token')}`;
+    axiosInstance.defaults.headers.common['Authorization'] =
+      `Bearer ${getItemFromLocalStorage('token')}`;
   }, []);
 
   return (
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
       <UserProvider>
         <PlaceProvider>
+          <PriceInfoPopup message="Now you'll see one price for your trip, all fees included." />
+
           <Routes>
             <Route path="/" element={<Layout />}>
               <Route index element={<IndexPage />} />
@@ -43,13 +49,15 @@ function App() {
               <Route path="/account/places/:id" element={<PlacesFormPage />} />
               <Route path="/place/:id" element={<PlacePage />} />
               <Route path="/account/bookings" element={<BookingsPage />} />
-              <Route
-                path="/account/bookings/:id"
-                element={<SingleBookedPlace />}
-              />
+              <Route path="/account/bookings/:id" element={<SingleBookedPlace />} />
+
+              {/* ✅ new dynamic route for district search */}
+              <Route path="/places/:district" element={<CityPlacesPage />} />
+
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>
+
           <ToastContainer autoClose={2000} transition={Slide} />
         </PlaceProvider>
       </UserProvider>

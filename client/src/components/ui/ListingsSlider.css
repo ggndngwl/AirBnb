@@ -1,0 +1,39 @@
+.slider-wrapper {
+  width: 100%;
+  padding: 0 1rem;
+}
+
+.slider-wrapper .swiper {
+  width: 100%;
+  height: auto;
+}
+
+.slider-wrapper .swiper-wrapper {
+  align-items: stretch;
+}
+
+/* 👇 Larger slide width */
+.slider-wrapper .swiper-slide {
+  width: 220px !important;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column; /* stack image + text */
+  align-items: flex-start;
+}
+
+/* 👇 Card container (image only) */
+.slider-wrapper .listing-card {
+  width: 220px;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+/* 👇 Image sizing */
+.slider-wrapper .listing-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
