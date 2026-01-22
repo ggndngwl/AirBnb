@@ -13,13 +13,14 @@ cloudinary.config({
 // ✅ multer (use a safe folder)
 const upload = multer({ dest: 'uploads/' });
 
+// Root test route
 router.get('/', (req, res) => {
   res.status(200).json({
     greeting: 'Hello from airbnb-clone api',
   });
 });
 
-// upload photo using image url
+// ✅ upload photo using image url
 router.post('/upload-by-link', async (req, res) => {
   try {
     const { link } = req.body;
@@ -33,7 +34,7 @@ router.post('/upload-by-link', async (req, res) => {
   }
 });
 
-// upload images from local device
+// ✅ upload images from local device
 router.post('/upload', upload.array('photos', 100), async (req, res) => {
   try {
     const imageArray = [];
@@ -54,7 +55,8 @@ router.post('/upload', upload.array('photos', 100), async (req, res) => {
 
 // ✅ mount sub-routes
 router.use('/user', require('./user'));
-router.use('/places', require('./places'));   // <-- fixed plural
+router.use('/places', require('./places'));
 router.use('/bookings', require('./booking'));
+router.use('/reviews', require('./review')); 
 
 module.exports = router;

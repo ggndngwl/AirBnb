@@ -4,10 +4,10 @@ const Place = require("../models/Place");
 
 mongoose.set("strictQuery", true);
 
-// Load environment variables
+
 dotenv.config({ path: "../.env" });
 
-// Example owner ID (adjust if needed)
+
 const ownerId = mongoose.Types.ObjectId("6930a3c7caa23ae760031846");
 
 // Listings data

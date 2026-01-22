@@ -2,13 +2,13 @@ const mongoose = require("mongoose");
 
 const placeSchema = new mongoose.Schema(
   {
-    owner: { type: mongoose.Schema.Types.ObjectId, ref: "User" }, // reference to user
+    owner: { type: mongoose.Schema.Types.ObjectId, ref: "User" }, 
     title: { type: String, required: true },
     address: { type: String, required: true },
-    images: [{ type: String }], // array of image URLs
+    images: [{ type: String }], 
     description: { type: String },
-    perks: [{ type: String }], // e.g. WiFi, AC, Pool
-    extraInfo: { type: String }, // additional notes
+    perks: [{ type: String }], 
+    extraInfo: { type: String }, 
     maxGuests: { type: Number },
     price: { type: Number, required: true },
     rating: { type: Number, default: 0 },
