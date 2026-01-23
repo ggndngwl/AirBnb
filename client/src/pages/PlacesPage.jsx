@@ -16,7 +16,7 @@ export default function PlacesPage() {
   const fetchPlaces = async () => {
     setLoading(true);
     try {
-      const { data } = await axiosInstance.get("places");
+      const { data } = await axiosInstance.get("/api/places"); // ✅ fixed path
       setPlaces(Array.isArray(data) ? data : data?.places ?? []);
     } catch (error) {
       console.error("Failed to load places:", error);
@@ -37,7 +37,7 @@ export default function PlacesPage() {
         return;
       }
       try {
-        const { data } = await axiosInstance.get("places/suggestions", {
+        const { data } = await axiosInstance.get("/api/places/suggestions", { // ✅ fixed path
           params: { q: searchDistrict },
         });
         setSuggestions(data);

@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import axios from "axios";
+import axiosInstance from "../utils/axiosInstance"; // ✅ use configured instance
 import ListingImageCollage from "../components/ui/ListingImageCollage";
 
 export default function PlacePage() {
@@ -13,10 +13,10 @@ export default function PlacePage() {
 
   useEffect(() => {
     // Fetch place details
-    axios.get(`/api/places/${id}`).then((res) => setPlace(res.data));
+    axiosInstance.get(`/api/places/${id}`).then((res) => setPlace(res.data));
 
     // Fetch reviews for this place
-    axios.get(`/api/reviews/${id}`).then((res) => setReviews(res.data));
+    axiosInstance.get(`/api/reviews/${id}`).then((res) => setReviews(res.data));
 
     // ✅ Check login state (example: token in localStorage)
     const token = localStorage.getItem("token");
@@ -36,7 +36,7 @@ export default function PlacePage() {
     e.preventDefault();
     try {
       const token = localStorage.getItem("token"); // send token
-      const res = await axios.post(
+      const res = await axiosInstance.post(
         `/api/reviews/${id}`,
         { rating, comment },
         { headers: { Authorization: `Bearer ${token}` } }

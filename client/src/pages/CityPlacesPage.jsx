@@ -12,11 +12,11 @@ export default function CityPlacesPage() {
     const fetchPlaces = async () => {
       setLoading(true);
       try {
-        const { data } = await axiosInstance.get("places", {
-          params: { district },
+        const { data } = await axiosInstance.get("/api/places", {
+          params: { district }, 
         });
 
-        // ✅ Debug logs
+        // Debug logs
         console.log("District param:", district);
         console.log("Fetched places:", data);
 

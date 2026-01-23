@@ -1,3 +1,4 @@
+// index.js
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
@@ -10,7 +11,7 @@ const app = express();
 
 // ✅ Middleware
 app.use(cors({
-  origin: 'http://localhost:5173', // frontend URL
+  origin: process.env.CLIENT_URL || 'http://localhost:5173', // frontend URL
   credentials: true,
 }));
 app.use(express.json());
@@ -28,8 +29,13 @@ mongoose.connect(process.env.MONGO_URL, {
 const userRoutes = require('./routes/user');
 const placeRoutes = require('./routes/places');
 
-app.use('/api/user', userRoutes);      // namespace user routes under /api
-app.use('/api/places', placeRoutes);   // ✅ namespace places routes under /api
+app.use('/api/user', userRoutes);
+app.use('/api/places', placeRoutes);
+
+// ✅ Root route (homepage)
+app.get('/', (req, res) => {
+  res.send('🚀 Airbnb Clone API is running successfully!');
+});
 
 // ✅ Health check route
 app.get('/ping', (req, res) => {
@@ -39,5 +45,5 @@ app.get('/ping', (req, res) => {
 // ✅ Start server
 const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => {
-  console.log(`🚀 Server is running on http://localhost:${PORT}`);
+  console.log(`🚀 Server is running on port ${PORT}`);
 });

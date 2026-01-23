@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { FaMapMarkerAlt } from "react-icons/fa";
-import axios from "axios";
+import axiosInstance from "../utils/axiosInstance";
 
 export default function LocationSearchBar({ onSelectCity }) {
   const [query, setQuery] = useState("");
@@ -19,7 +19,7 @@ export default function LocationSearchBar({ onSelectCity }) {
 
   useEffect(() => {
     if (query.trim().length > 1) {
-      axios
+      axiosInstance
         .get(`/api/places/suggestions?q=${query}`)
         .then((res) => setSuggestions(res.data))
         .catch((err) => {
@@ -27,7 +27,7 @@ export default function LocationSearchBar({ onSelectCity }) {
           setSuggestions([]);
         });
     } else {
-      setSuggestions([]); // fallback to static
+      setSuggestions([]);
     }
   }, [query]);
 

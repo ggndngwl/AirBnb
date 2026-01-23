@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
+import axiosInstance from "../utils/axiosInstance";
 import LocationSearchBar from "./searchbar";
 
 export default function HomePage() {
@@ -12,7 +12,7 @@ export default function HomePage() {
   useEffect(() => {
     if (selectedCity) {
       setLoading(true);
-      axios
+      axiosInstance
         .get(`/api/places?district=${selectedCity}`)
         .then((res) => {
           setPlaces(res.data);
@@ -29,7 +29,7 @@ export default function HomePage() {
 
   // Fetch guest favourites once on mount
   useEffect(() => {
-    axios
+    axiosInstance
       .get("/api/places/favourites")
       .then((res) => setFavourites(res.data))
       .catch((err) => console.error("Error fetching favourites:", err));

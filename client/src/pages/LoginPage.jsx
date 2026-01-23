@@ -1,50 +1,61 @@
-import React, { useState } from 'react';
-import { Link, Navigate } from 'react-router-dom';
-import { toast } from 'react-toastify';
-import { GoogleLogin } from '@react-oauth/google';
+import React, { useState } from "react";
+import { Link, Navigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import { GoogleLogin } from "@react-oauth/google";
 
-import ProfilePage from './ProfilePage';
-import { useAuth } from '../../hooks';
+import ProfilePage from "./ProfilePage";
+import { useAuth } from "../../hooks";
 
 const LoginPage = () => {
-  const [formData, setFormData] = useState({ email: '', password: '' });
+  const [formData, setFormData] = useState({ email: "", password: "" });
   const [redirect, setRedirect] = useState(false);
+  const [loading, setLoading] = useState(false);
   const auth = useAuth();
 
   const handleFormData = (e) => {
     const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleFormSubmit = async (e) => {
     e.preventDefault();
-
-    const response = await auth.login(formData);
-    if (response.success) {
-      toast.success(response.message);
-      setRedirect(true);
-    } else {
-      toast.error(response.message);
+    setLoading(true);
+    try {
+      const response = await auth.login(formData);
+      if (response.success) {
+        toast.success(response.message);
+        setRedirect(true);
+      } else {
+        toast.error(response.message);
+      }
+    } catch (err) {
+      toast.error("Something went wrong. Please try again.");
+      console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   const handleGoogleLogin = async (credential) => {
-    const response = await auth.googleLogin(credential);
-    if (response.success) {
-      toast.success(response.message);
-      setRedirect(true);
-    } else {
-      toast.error(response.message);
+    setLoading(true);
+    try {
+      const response = await auth.googleLogin(credential);
+      if (response.success) {
+        toast.success(response.message);
+        setRedirect(true);
+      } else {
+        toast.error(response.message);
+      }
+    } catch (err) {
+      toast.error("Google login failed. Please try again.");
+      console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
-  if (redirect) {
-    return <Navigate to={'/'} />;
-  }
-
-  if (auth.user) {
-    return <ProfilePage />;
-  }
+  if (redirect) return <Navigate to="/" />;
+  if (auth.user) return <ProfilePage />;
 
   return (
     <div className="mt-4 flex grow items-center justify-around p-4 md:p-0">
@@ -57,6 +68,8 @@ const LoginPage = () => {
             placeholder="your@email.com"
             value={formData.email}
             onChange={handleFormData}
+            className="w-full border rounded-lg px-3 py-2 mb-3"
+            required
           />
           <input
             name="password"
@@ -64,8 +77,16 @@ const LoginPage = () => {
             placeholder="password"
             value={formData.password}
             onChange={handleFormData}
+            className="w-full border rounded-lg px-3 py-2 mb-3"
+            required
           />
-          <button className="primary my-4">Login</button>
+          <button
+            type="submit"
+            disabled={loading}
+            className="primary my-4 w-full py-2 rounded-lg bg-primary text-white font-semibold disabled:opacity-50"
+          >
+            {loading ? "Logging in..." : "Login"}
+          </button>
         </form>
 
         <div className="mb-4 flex w-full items-center gap-4">
@@ -77,11 +98,11 @@ const LoginPage = () => {
         {/* Google login button */}
         <div className="flex h-[50px] justify-center">
           <GoogleLogin
-            onSuccess={(credentialResponse) => {
-              handleGoogleLogin(credentialResponse.credential);
-            }}
+            onSuccess={(credentialResponse) =>
+              handleGoogleLogin(credentialResponse.credential)
+            }
             onError={() => {
-              console.log('Login Failed');
+              toast.error("Google login failed");
             }}
             text="continue_with"
             width="350"
@@ -89,8 +110,8 @@ const LoginPage = () => {
         </div>
 
         <div className="py-2 text-center text-gray-500">
-          Don't have an account yet?{' '}
-          <Link className="text-black underline" to={'/register'}>
+          Don't have an account yet?{" "}
+          <Link className="text-black underline" to="/register">
             Register now
           </Link>
         </div>

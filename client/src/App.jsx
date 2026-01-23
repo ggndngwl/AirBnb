@@ -1,39 +1,45 @@
-import { useEffect } from 'react';
-import { Routes, Route } from 'react-router-dom';
-import { Slide, ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { useEffect } from "react";
+import { Routes, Route } from "react-router-dom";
+import { Slide, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
-import './styles/index.css';
+import "./styles/index.css";
 
-import PriceInfoPopup from './components/ui/PriceInfoPopup';
-import Layout from './components/ui/Layout';
-import IndexPage from './pages/IndexPage';
-import RegisterPage from './pages/RegisterPage';
-import LoginPage from './pages/LoginPage';
-import ProfilePage from './pages/ProfilePage';
-import PlacesPage from './pages/PlacesPage';
-import BookingsPage from './pages/BookingsPage';
-import PlacesFormPage from './pages/PlacesFormPage';
-import PlacePage from './pages/PlacePage';
-import SingleBookedPlace from './pages/SingleBookedPlace';
-import axiosInstance from './utils/axios';
-import { UserProvider } from './providers/UserProvider';
-import { PlaceProvider } from './providers/PlaceProvider';
-import { GoogleOAuthProvider } from '@react-oauth/google';
-import { getItemFromLocalStorage } from './utils';
-import NotFoundPage from './pages/NotFoundPage';
+import PriceInfoPopup from "./components/ui/PriceInfoPopup";
+import Layout from "./components/ui/Layout";
+import IndexPage from "./pages/IndexPage";
+import RegisterPage from "./pages/RegisterPage";
+import LoginPage from "./pages/LoginPage";
+import ProfilePage from "./pages/ProfilePage";
+import PlacesPage from "./pages/PlacesPage";
+import BookingsPage from "./pages/BookingsPage";
+import PlacesFormPage from "./pages/PlacesFormPage";
+import PlacePage from "./pages/PlacePage";
+import SingleBookedPlace from "./pages/SingleBookedPlace";
+import CityPlacesPage from "./pages/CityPlacesPage";
+import NotFoundPage from "./pages/NotFoundPage";
 
-// ✅ new import for city listings page
-import CityPlacesPage from './pages/CityPlacesPage';
+import axiosInstance from "./utils/axiosInstance";
+import { UserProvider } from "./providers/UserProvider";
+import { PlaceProvider } from "./providers/PlaceProvider";
+import { GoogleOAuthProvider } from "@react-oauth/google";
+import { getItemFromLocalStorage } from "./utils/localStorage";
 
 function App() {
   useEffect(() => {
-    axiosInstance.defaults.headers.common['Authorization'] =
-      `Bearer ${getItemFromLocalStorage('token')}`;
+    const token = getItemFromLocalStorage("token");
+    if (token) {
+      axiosInstance.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+    }
   }, []);
 
+  const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+  if (!clientId) {
+    console.warn("Google OAuth client ID is missing!");
+  }
+
   return (
-    <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
+    <GoogleOAuthProvider clientId={clientId}>
       <UserProvider>
         <PlaceProvider>
           <PriceInfoPopup message="Now you'll see one price for your trip, all fees included." />
@@ -50,10 +56,7 @@ function App() {
               <Route path="/place/:id" element={<PlacePage />} />
               <Route path="/account/bookings" element={<BookingsPage />} />
               <Route path="/account/bookings/:id" element={<SingleBookedPlace />} />
-
-              {/* ✅ new dynamic route for district search */}
               <Route path="/places/:district" element={<CityPlacesPage />} />
-
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>

@@ -14,7 +14,7 @@ const BookingsPage = () => {
   useEffect(() => {
     const getBookings = async () => {
       try {
-        const { data } = await axiosInstance.get('/bookings');
+        const { data } = await axiosInstance.get('/api/bookings'); 
         setBookings(data.booking);
         setLoading(false);
       } catch (error) {
@@ -89,7 +89,7 @@ const BookingsPage = () => {
                 No trips booked... yet!
               </h3>
               <p>
-                Time to dust off you bags and start planning your next adventure
+                Time to dust off your bags and start planning your next adventure
               </p>
               <Link to="/" className="my-4">
                 <div className="flex w-40 justify-center rounded-lg border border-black p-3 text-lg font-semibold hover:bg-gray-50">
